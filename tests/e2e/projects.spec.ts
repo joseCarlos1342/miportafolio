@@ -23,7 +23,7 @@ test.describe("Project carousels and lightbox", () => {
 		const current = carousel.locator("[data-carousel-current]");
 		await expect(current).toHaveText("1");
 		await carousel.locator(".carousel-prev").click();
-		await expect(current).toHaveText("7");
+		await expect(current).toHaveText("11");
 	});
 
 	test("opens the lightbox dialog with the project label and closes it", async ({ page }) => {
@@ -33,7 +33,7 @@ test.describe("Project carousels and lightbox", () => {
 
 		await carousel.locator(".preview-expand").click();
 		await expect(dialog).toHaveAttribute("open", "");
-		await expect(page.locator("#previewDialogTitle")).toHaveText("Mis Gastos Mensuales");
+		await expect(page.locator("#previewDialogTitle")).toHaveText("Mis Gastos");
 
 		await page.locator("#previewDialogClose").click();
 		await expect(dialog).not.toHaveAttribute("open", "");
@@ -43,13 +43,13 @@ test.describe("Project carousels and lightbox", () => {
 		const carousel = page.locator("[data-carousel]").first();
 		await carousel.locator(".preview-expand").click();
 		const count = page.locator("#previewDialogCount");
-		await expect(count).toHaveText("1 / 7");
+		await expect(count).toHaveText("1 / 11");
 
 		await page.locator("#previewDialogNext").click();
-		await expect(count).toHaveText("2 / 7");
+		await expect(count).toHaveText("2 / 11");
 
 		await page.locator("#previewDialogPrev").click();
-		await expect(count).toHaveText("1 / 7");
+		await expect(count).toHaveText("1 / 11");
 	});
 
 	test("project GitHub links point to the right repositories", async ({ page }) => {
