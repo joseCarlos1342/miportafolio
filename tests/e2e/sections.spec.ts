@@ -40,9 +40,9 @@ test.describe("Sections and navigation", () => {
 
 	test("renders three project cards", async ({ page }) => {
 		await expect(page.locator("#projects-title")).toBeVisible();
-		await expect(page.locator("#finance-title")).toHaveText("Mis Gastos Mensuales");
+		await expect(page.locator("#finance-title")).toHaveText("Mis Gastos");
 		await expect(page.locator("#game-title")).toHaveText("Mesa de Primera");
-		await expect(page.locator("#loans-title")).toHaveText("Sistema de Préstamos Personales");
+		await expect(page.locator("#loans-title")).toHaveText("Sistema de Préstamos");
 	});
 
 	test("renders the education section", async ({ page }) => {
