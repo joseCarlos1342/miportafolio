@@ -53,8 +53,8 @@ export const projects: Project[] = [
 		},
 		media: {
 			kind: "video",
-			webm: "/projects/mesa-primera/demo-optimized.webm",
-			mp4: "/projects/mesa-primera/demo-compatible.mp4",
+			mp4: "/projects/mesa-primera/promo-16x9.mp4",
+			captions: "/projects/mesa-primera/promo.es.vtt",
 		},
 	},
 	{

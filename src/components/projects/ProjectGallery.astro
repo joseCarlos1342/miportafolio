@@ -88,8 +88,11 @@ const label = project.title.es;
 						preload="auto"
 						aria-label={`Video preview de ${label}`}
 					>
-						<source src={project.media.webm} type="video/webm" />
+						{project.media.webm && <source src={project.media.webm} type="video/webm" />}
 						<source src={project.media.mp4} type="video/mp4" />
+						{project.media.captions && (
+							<track kind="captions" src={project.media.captions} srclang="es" label="Español" default />
+						)}
 					</video>
 				</div>
 			</div>
@@ -100,6 +103,7 @@ const label = project.title.es;
 					data-lightbox-type="video"
 					data-lightbox-src={project.media.mp4}
 					data-lightbox-webm={project.media.webm}
+					data-lightbox-captions={project.media.captions}
 					data-lightbox-label={label}
 					data-es={es["projects.viewLarger"]}
 					data-en={en["projects.viewLarger"]}

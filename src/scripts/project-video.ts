@@ -35,6 +35,7 @@ export function initProjectVideos() {
 					type: "video",
 					src: button.dataset.lightboxSrc,
 					webm: button.dataset.lightboxWebm,
+					captions: button.dataset.lightboxCaptions,
 					label: button.dataset.lightboxLabel,
 				}),
 			);

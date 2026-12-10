@@ -33,7 +33,7 @@ export type Project = {
 	link: ProjectLink;
 	media:
 		| { kind: "images"; screens: ProjectScreen[]; total: number }
-		| { kind: "video"; webm: string; mp4: string };
+		| { kind: "video"; webm?: string; mp4: string; captions?: string };
 };
 
 export type Education = {

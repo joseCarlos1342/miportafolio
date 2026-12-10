@@ -11,6 +11,7 @@ type OpenPreview = {
 	type: "image" | "video";
 	src?: string;
 	webm?: string;
+	captions?: string;
 	items?: LightboxItem[];
 	index?: number;
 	label?: string;
@@ -65,7 +66,7 @@ function moveLightbox(step: number) {
 	renderLightboxImage();
 }
 
-export function openPreview({ type, src, webm, items = [], index = 0, label }: OpenPreview) {
+export function openPreview({ type, src, webm, captions, items = [], index = 0, label }: OpenPreview) {
 	const { dialog, title, media } = getDialogRefs();
 	if (!dialog || !media) return;
 	media.replaceChildren();
@@ -85,6 +86,15 @@ export function openPreview({ type, src, webm, items = [], index = 0, label }: O
 		mp4Source.src = src ?? "";
 		mp4Source.type = "video/mp4";
 		video.appendChild(mp4Source);
+		if (captions) {
+			const track = document.createElement("track");
+			track.kind = "captions";
+			track.src = captions;
+			track.srclang = "es";
+			track.label = "Español";
+			track.default = true;
+			video.appendChild(track);
+		}
 		video.controls = true;
 		video.autoplay = true;
 		video.muted = true;
